@@ -1,9 +1,38 @@
 import React from 'react'
+import { Routes , Route } from 'react-router-dom'
+import Home from './pages/student/Home'
+import CourseLists from './pages/student/CourseLists'
+import CourseDetails from './pages/student/CourseDetails'
+import MyEnrollments from './pages/student/MyEnrollments'
+import Player from './pages/student/Player'
+import Loading from './components/student/Loading'
+import Eductor from './pages/educator/Eductor'
+import AddCourse from './pages/educator/AddCourse'
+import Dashboard from './pages/educator/Dashboard'
+import MyCousres from './pages/educator/MyCousres'
+import StudentsEnrolled from './pages/educator/StudentsEnrolled'
+import Navbar from './components/student/Navbar'
 
 const App = () => {
   return (
-    <div>
-      
+    <div className="text-default min-h-screen bg-white">
+      <Navbar />
+      <Routes>
+        <Route path='/' element={<Home/>}/>
+        <Route path='/course-list' element={<CourseLists/>}/>
+        <Route path='/course/input' element={<CourseLists/>}/>
+        <Route path='/course/:id' element={<CourseDetails/>}/>
+        <Route path='/my-enrollements' element={<MyEnrollments/>}/>
+        <Route path='/Player/:courseId' element={<Player/>}/>
+        <Route path='/loading/:path' element={<Loading/>}/>
+        <Route path="/educator" element={<Eductor />}>
+          <Route path="educator" element={<Dashboard/>} />
+          <Route path="add-course" element={<AddCourse />} />
+          <Route path="my-courses" element={<MyCousres />} />
+          <Route path="student-enrolled" element={<StudentsEnrolled />} />
+        </Route>
+        
+      </Routes>
     </div>
   )
 }
